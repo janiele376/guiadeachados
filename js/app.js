@@ -1,4 +1,4 @@
-const AFF = "https://www.amazon.com.br/dp/B07LHC55HY/ref=cm_sw_r_as_gl_apa_gl_i_dl_495YDMQKDFTWRSS3CY50?linkCode=ml1&tag=guiadeachad00-20&linkId=7841995272820289ad5a37f02a3fe807"; // Link padrão de fallback (use um link específico por item no 4º campo de 'picks' conforme for adicionando novos produtos)
+const AFF = "https://www.amazon.com.br/dp/B07LHC55HY/ref=cm_sw_r_as_gl_apa_gl_i_dl_495YDMQKDFTWRSS3CY50?linkCode=ml1&tag=guiadeachad00-20&linkId=7841995272820289ad5a37f02a3fe807";
 const DISCLOSURE = "Como Associado da Amazon, eu ganho com compras qualificadas.";
 const CATS = {
   casa:{n:"Casa",ic:"🏠",d:"Eletroportáteis, organização e conforto para o lar.",bg:"#f6e0b8"},
@@ -7,9 +7,31 @@ const CATS = {
   dia:{n:"Dia a Dia",ic:"🎒",d:"Praticidade para trabalho, estudo e lazer.",bg:"#dfe8d3"}
 };
 
+const firebaseConfig = {
+  apiKey: "AIzaSyDCQwji0BM5dk2lIgky9jtDZYZWin73s-g",
+  authDomain: "guia-de-achados-1f2f9.firebaseapp.com",
+  projectId: "guia-de-achados-1f2f9",
+  storageBucket: "guia-de-achados-1f2f9.firebasestorage.app",
+  messagingSenderId: "702032570281",
+  appId: "1:702032570281:web:06853278af7ad5cd5906b8",
+  measurementId: "G-CKCQMD7MM4"
+};
+
+let auth = null;
+let db = null;
+try{
+  if(window.firebase){
+    const fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+    auth = fbApp.auth();
+    db = fbApp.firestore();
+  }
+}catch(e){
+  console.warn("Firebase indisponível no momento:", e);
+}
+
 const POSTS = [
 {
- slug:"caiu-perdeu-pais-e-filhos-como-escolher", cat:"dia", icon:"🪵", date:"2026-12-15", read:4,
+ slug:"caiu-perdeu-pais-e-filhos-como-escolher", cat:"dia", icon:"🪵", img:"img/caiu-perdeu.jpg", date:"2026-12-15", read:4,
  title:"Caiu Perdeu (Pais & Filhos): como funciona o jogo de blocos em madeira e para quem vale a pena",
  excerpt:"Veja como é a dinâmica da torre de 54 blocos em MDF, o que observar antes de comprar e dicas para jogar em grupo ou em família.",
  intro:"Jogos de equilíbrio e estratégia em blocos de madeira são clássicos fáceis de entender e costumam animar encontros em família, partidas entre amigos e momentos de lazer em casa. O Caiu Perdeu, da Pais & Filhos, segue essa proposta com 54 peças em MDF para um ou mais participantes.",
@@ -122,6 +144,7 @@ const POSTS = [
 }
 ];
 
+let ALL_POSTS = [...POSTS];
 const app = document.getElementById("app");
 const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -129,15 +152,18 @@ const cta = (t, url) => `<a class="btn" href="${esc(url || AFF)}" target="_blank
 const disc = () => `<p class="disclosure">⚠️ Aviso de afiliado: ${DISCLOSURE}</p>`;
 
 function card(p){
-  const c = CATS[p.cat];
-  return `<div class="card"><div class="thumb" style="background:${c.bg}">${p.icon}</div>
+  const c = CATS[p.cat] || CATS.dia;
+  const media = p.img
+    ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" style="width:100%;height:100%;object-fit:cover">`
+    : p.icon;
+  return `<div class="card"><div class="thumb" style="background:${c.bg};overflow:hidden">${media}</div>
   <div class="body"><span class="tag">${c.n}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p>
   <span class="meta">${fmt(p.date)} · ${p.read} min de leitura</span>
   <a class="btn alt" href="#/guia/${p.slug}">Ler guia</a></div></div>`;
 }
 
 function home(){
-  const latest = [...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
+  const latest = [...ALL_POSTS].sort((a,b)=>b.date.localeCompare(a.date));
   app.innerHTML = `
   <section class="hero"><div class="wrap">
     <h1>Achados úteis, escolhidos com critério.</h1>
@@ -163,10 +189,10 @@ function guias(params){
   const q = (params.get("q")||"").trim();
   document.getElementById("q").value = q;
   const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  let list = POSTS.filter(p => cat==="todas" || p.cat===cat);
+  let list = ALL_POSTS.filter(p => cat==="todas" || p.cat===cat);
   if(q){
     const n = norm(q);
-    list = list.filter(p => norm([p.title,p.excerpt,p.intro,p.sections.map(s=>s.join(" ")).join(" ")].join(" ")).includes(n));
+    list = list.filter(p => norm([p.title,p.excerpt,p.intro,(p.sections||[]).map(s=>s.join(" ")).join(" ")].join(" ")).includes(n));
   }
   const chip = (k,l) => `<a class="chip ${cat===k?"on":""}" href="#/guias?cat=${k}${q?"&q="+encodeURIComponent(q):""}" style="text-decoration:none">${l}</a>`;
   app.innerHTML = `<section class="blk"><div class="wrap">
@@ -178,26 +204,27 @@ function guias(params){
 }
 
 function post(slug){
-  const p = POSTS.find(x=>x.slug===slug);
+  const p = ALL_POSTS.find(x=>x.slug===slug);
   if(!p){ app.innerHTML=`<div class="wrap"><div class="empty" style="margin-top:30px">Guia não encontrado. <a href="#/guias">Voltar aos guias</a></div></div>`; return; }
-  const c = CATS[p.cat];
+  const c = CATS[p.cat] || CATS.dia;
   document.title = p.title + " | Guia de Achados";
-  const rel = POSTS.filter(x=>x.cat===p.cat && x.slug!==p.slug).concat(POSTS.filter(x=>x.cat!==p.cat && x.slug!==p.slug)).slice(0,2);
+  const rel = ALL_POSTS.filter(x=>x.cat===p.cat && x.slug!==p.slug).concat(ALL_POSTS.filter(x=>x.cat!==p.cat && x.slug!==p.slug)).slice(0,2);
   app.innerHTML = `<div class="wrap"><article class="post">
     ${disc()}
     <span class="tag">${c.n}</span>
     <h1>${esc(p.title)}</h1>
     <p class="meta">Publicado em ${fmt(p.date)} · ${p.read} min de leitura</p>
+    ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px;margin:16px 0">` : ""}
     <p class="lead">${esc(p.intro)}</p>
     <h2>Para quem é indicado</h2><p>${esc(p.who)}</p>
-    ${p.sections.map(s=>`<h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>`).join("")}
+    ${(p.sections||[]).map(s=>`<h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>`).join("")}
     <h2>Prós e contras</h2>
-    <div class="pc"><div class="pros"><h4>👍 Prós</h4><ul>${p.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="cons"><h4>👎 Contras</h4><ul>${p.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
-    <h2>Dicas de uso</h2><ul>${p.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="pc"><div class="pros"><h4>👍 Prós</h4><ul>${(p.pros||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="cons"><h4>👎 Contras</h4><ul>${(p.cons||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+    <h2>Dicas de uso</h2><ul>${(p.tips||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <h2>Opções para conferir</h2>
     <p class="note">Valores, ofertas e disponibilidade mudam com frequência. Confira sempre as informações atualizadas na página do produto.</p>
-    ${p.picks.map(k=>`<div class="pick"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p>${cta(k[2], k[3])}</div>`).join("")}
+    ${(p.picks||[]).map(k=>`<div class="pick"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p>${cta(k[2], k[3])}</div>`).join("")}
     <p class="note">${DISCLOSURE} Os links acima são links de afiliado: se você comprar por eles, podemos receber uma comissão, sem custo adicional para você.</p>
   </article>
   <h2 class="sec" style="max-width:820px;margin:0 auto 14px">Continue lendo</h2>
@@ -273,6 +300,145 @@ function termos(){
   </div></div>`;
 }
 
+function admin(){
+  if(!auth || !db){
+    app.innerHTML = `<div class="wrap"><div class="legal"><h1>Área de Admin</h1><p>Firebase não inicializado. Verifique os scripts no <code>index.html</code>.</p></div></div>`;
+    return;
+  }
+  const user = auth.currentUser;
+  if(!user){
+    app.innerHTML = `<div class="wrap"><div class="legal">
+      <h1>Área de Admin — Guia de Achados</h1>
+      <p>Entre com seu e-mail e senha cadastrados no Firebase Authentication para gerenciar reviews e links de afiliado.</p>
+      <form id="adm-login" style="display:grid;gap:12px;max-width:420px;margin-top:16px">
+        <input id="adm-email" type="email" value="janiele.nascimento.2426@gmail.com" placeholder="Seu e-mail" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+        <input id="adm-pass" type="password" placeholder="Sua senha" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+        <button class="btn" type="submit">Entrar no painel</button>
+      </form>
+      <p id="adm-err" class="note" style="color:#b91c1c"></p>
+    </div></div>`;
+    document.getElementById("adm-login").onsubmit = async e => {
+      e.preventDefault();
+      try{
+        await auth.signInWithEmailAndPassword(
+          document.getElementById("adm-email").value.trim(),
+          document.getElementById("adm-pass").value
+        );
+        admin();
+      }catch(err){
+        document.getElementById("adm-err").textContent = "Falha no login: " + err.message;
+      }
+    };
+    return;
+  }
+
+  app.innerHTML = `<div class="wrap"><div class="legal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h1>Painel de Admin</h1>
+      <button class="btn alt" id="adm-logout">Sair</button>
+    </div>
+    <p class="note">Logada como: <strong>${esc(user.email)}</strong>. Evite colocar preços fixos em R$ nos textos.</p>
+
+    <h2>Novo Review</h2>
+    <form id="adm-post-form" style="display:grid;gap:12px;margin-top:12px">
+      <input id="p-title" placeholder="Título do guia / produto" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <input id="p-slug" placeholder="Slug da URL (ex: mini-mixer-portatil)" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+        <select id="p-cat" style="padding:10px;border-radius:8px;border:1px solid #ccc">
+          <option value="casa">Casa</option>
+          <option value="tech">Tech</option>
+          <option value="cuidados">Cuidados Pessoais</option>
+          <option value="dia">Dia a Dia</option>
+        </select>
+        <input id="p-icon" placeholder="Emoji (ex: 🥤)" value="✨" style="padding:10px;border-radius:8px;border:1px solid #ccc">
+        <input id="p-read" type="number" min="1" value="5" placeholder="Min. leitura" style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      </div>
+      <input id="p-img" placeholder="Caminho ou URL da imagem (ex: img/caiu-perdeu.jpg ou https://...)" style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <textarea id="p-excerpt" rows="2" placeholder="Resumo curto para o card" required style="padding:10px;border-radius:8px;border:1px solid #ccc"></textarea>
+      <textarea id="p-intro" rows="3" placeholder="Introdução do review" required style="padding:10px;border-radius:8px;border:1px solid #ccc"></textarea>
+      <textarea id="p-who" rows="2" placeholder="Para quem é indicado" required style="padding:10px;border-radius:8px;border:1px solid #ccc"></textarea>
+      <input id="p-pick-title" placeholder="Nome da opção na Amazon" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <input id="p-pick-desc" placeholder="Descrição curta da opção" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <input id="p-pick-url" type="url" placeholder="Link de afiliado da Amazon (https://www.amazon.com.br/...)" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+      <button class="btn" type="submit">Publicar guia</button>
+    </form>
+
+    <h2 style="margin-top:28px">Guias no Firestore</h2>
+    <div id="adm-list" style="display:grid;gap:10px;margin-top:12px"></div>
+  </div></div>`;
+
+  document.getElementById("adm-logout").onclick = async () => {
+    await auth.signOut();
+    admin();
+  };
+
+  document.getElementById("adm-post-form").onsubmit = async e => {
+    e.preventDefault();
+    const data = {
+      title: document.getElementById("p-title").value.trim(),
+      slug: document.getElementById("p-slug").value.trim(),
+      cat: document.getElementById("p-cat").value,
+      icon: document.getElementById("p-icon").value.trim() || "✨",
+      read: Number(document.getElementById("p-read").value) || 5,
+      img: document.getElementById("p-img").value.trim(),
+      date: new Date().toISOString().slice(0, 10),
+      excerpt: document.getElementById("p-excerpt").value.trim(),
+      intro: document.getElementById("p-intro").value.trim(),
+      who: document.getElementById("p-who").value.trim(),
+      sections: [["O que observar antes de comprar", "Confira especificações, dimensões, avaliações e condições diretamente na página do produto antes de fechar o pedido."]],
+      pros: ["Prático para o dia a dia", "Fácil de encontrar na Amazon"],
+      cons: ["Disponibilidade e condições variam conforme o vendedor"],
+      tips: ["Confira as informações atualizadas antes da compra."],
+      picks: [[
+        document.getElementById("p-pick-title").value.trim(),
+        document.getElementById("p-pick-desc").value.trim(),
+        "Ver oferta na Amazon",
+        document.getElementById("p-pick-url").value.trim()
+      ]]
+    };
+    await db.collection("posts").add(data);
+    await loadPostsFromCloud();
+    alert("Guia publicado no Firestore!");
+    admin();
+  };
+
+  const listEl = document.getElementById("adm-list");
+  listEl.innerHTML = ALL_POSTS.map(p => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #e5e7eb;border-radius:10px">
+      <div>
+        <strong>${esc(p.title)}</strong><br>
+        <span class="meta">${esc(p.cat)} · #/guia/${esc(p.slug)}</span>
+      </div>
+      ${p.id ? `<button class="btn alt" data-del="${p.id}">Excluir</button>` : `<span class="meta">Padrão</span>`}
+    </div>
+  `).join("");
+
+  listEl.querySelectorAll("[data-del]").forEach(btn => {
+    btn.onclick = async () => {
+      if(confirm("Excluir este guia do Firestore?")){
+        await db.collection("posts").doc(btn.dataset.del).delete();
+        await loadPostsFromCloud();
+        admin();
+      }
+    };
+  });
+}
+
+async function loadPostsFromCloud(){
+  if(!db) return;
+  try{
+    const snap = await db.collection("posts").orderBy("date", "desc").get();
+    if(!snap.empty){
+      const cloudPosts = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      const cloudSlugs = new Set(cloudPosts.map(p => p.slug));
+      ALL_POSTS = [...cloudPosts, ...POSTS.filter(p => !cloudSlugs.has(p.slug))];
+      route();
+    }
+  }catch(err){
+    console.warn("Mantendo guias locais:", err);
+  }
+}
+
 function route(){
   document.title = "Guia de Achados | Curadoria de achados úteis, tech e casa";
   const raw = location.hash.replace(/^#/,"") || "/";
@@ -284,10 +450,12 @@ function route(){
   else if(path==="/sobre"){ key="sobre"; sobre(); }
   else if(path==="/privacidade"){ key=""; privacidade(); }
   else if(path==="/termos"){ key=""; termos(); }
+  else if(path==="/admin"){ key=""; admin(); }
   else home();
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===key));
   window.scrollTo(0,0);
 }
+
 window.addEventListener("hashchange",route);
 document.getElementById("sform").addEventListener("submit",e=>{
   e.preventDefault();
@@ -296,7 +464,6 @@ document.getElementById("sform").addEventListener("submit",e=>{
 });
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-// Aviso de cookies (LGPD)
 try{
   if(!localStorage.getItem("ga_cookie_ok")) document.getElementById("cookie").style.display="flex";
 }catch(e){ document.getElementById("cookie").style.display="flex"; }
@@ -304,4 +471,12 @@ document.getElementById("ck-ok").onclick = ()=>{
   try{localStorage.setItem("ga_cookie_ok","1");}catch(e){}
   document.getElementById("cookie").style.display="none";
 };
+
+if(auth){
+  auth.onAuthStateChanged(() => {
+    if((location.hash || "").startsWith("#/admin")) admin();
+  });
+}
+
 route();
+loadPostsFromCloud();
