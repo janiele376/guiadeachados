@@ -1,13 +1,29 @@
-const AFF = "#LINK-AFILIADO-AMAZON"; // Troque pelo seu link de afiliado (ou use um link diferente por item em 'picks')
+const AFF = "https://www.amazon.com.br/dp/B07LHC55HY/ref=cm_sw_r_as_gl_apa_gl_i_dl_495YDMQKDFTWRSS3CY50?linkCode=ml1&tag=guiadeachad00-20&linkId=7841995272820289ad5a37f02a3fe807"; // Link padrão de fallback (use um link específico por item no 4º campo de 'picks' conforme for adicionando novos produtos)
 const DISCLOSURE = "Como Associado da Amazon, eu ganho com compras qualificadas.";
 const CATS = {
   casa:{n:"Casa",ic:"🏠",d:"Eletroportáteis, organização e conforto para o lar.",bg:"#f6e0b8"},
   tech:{n:"Tech",ic:"🎧",d:"Áudio, energia e acessórios para o dia a dia digital.",bg:"#f0d9c6"},
   cuidados:{n:"Cuidados Pessoais",ic:"🧴",d:"Rotina de higiene, beleza e bem-estar.",bg:"#f6d5c8"},
-  dia:{n:"Dia a Dia",ic:"🎒",d:"Praticidade para trabalho, estudo e deslocamento.",bg:"#dfe8d3"}
+  dia:{n:"Dia a Dia",ic:"🎒",d:"Praticidade para trabalho, estudo e lazer.",bg:"#dfe8d3"}
 };
 
 const POSTS = [
+{
+ slug:"caiu-perdeu-pais-e-filhos-como-escolher", cat:"dia", icon:"🪵", date:"2026-12-15", read:4,
+ title:"Caiu Perdeu (Pais & Filhos): como funciona o jogo de blocos em madeira e para quem vale a pena",
+ excerpt:"Veja como é a dinâmica da torre de 54 blocos em MDF, o que observar antes de comprar e dicas para jogar em grupo ou em família.",
+ intro:"Jogos de equilíbrio e estratégia em blocos de madeira são clássicos fáceis de entender e costumam animar encontros em família, partidas entre amigos e momentos de lazer em casa. O Caiu Perdeu, da Pais & Filhos, segue essa proposta com 54 peças em MDF para um ou mais participantes.",
+ who:"Quem procura um jogo simples de montar, sem regras longas, para brincar em família, com crianças a partir de 6 anos ou em reuniões descontraídas.",
+ sections:[
+  ["Como funciona a partida","Os blocos são empilhados formando uma torre. Na sua vez, você retira com cuidado uma peça de um dos níveis abaixo do topo e a posiciona no alto da torre, sem derrubar a estrutura. Quem fizer a torre cair perde a rodada."],
+  ["Material, quantidade de peças e faixa etária","O conjunto conta com 54 blocos em madeira (MDF) e indicação para maiores de 6 anos, podendo ser jogado individualmente (como desafio de precisão) ou em grupo."],
+  ["O que conferir antes de comprar","Observe o espaço disponível na mesa ou superfície plana onde o jogo será montado, a necessidade de supervisão com crianças menores e o cuidado para guardar todas as peças após o uso."]
+ ],
+ pros:["Regras diretas e fáceis de explicar","Serve para jogar sozinho ou em grupo","Estimula atenção, coordenação e calma","Ocupa pouco espaço guardado na caixa"],
+ cons:["Peças podem se perder se não forem guardadas com cuidado","Exige superfície firme e plana para não tombar à toa","Por ser em MDF, evite umidade e quedas fortes"],
+ tips:["Monte a torre sobre uma mesa firme e nivelada.","Empurre a peça devagar antes de puxar de vez para testar o atrito.","Guarde todos os 54 blocos na caixa logo após terminar.","Combine regras extras de diversão quando jogar com a turma."],
+ picks:[["Jogo Caiu Perdeu 54 Blocos (Pais & Filhos)","Opção com 54 peças em MDF, indicada para 1 ou mais jogadores a partir de 6 anos.","Ver oferta na Amazon","https://www.amazon.com.br/dp/B07LHC55HY/ref=cm_sw_r_as_gl_apa_gl_i_dl_495YDMQKDFTWRSS3CY50?linkCode=ml1&tag=guiadeachad00-20&linkId=7841995272820289ad5a37f02a3fe807"]]
+},
 {
  slug:"como-escolher-air-fryer", cat:"casa", icon:"🍟", date:"2026-12-10", read:7,
  title:"Como escolher uma air fryer: capacidade, tipo de cesto e o que realmente importa",
@@ -109,7 +125,7 @@ const POSTS = [
 const app = document.getElementById("app");
 const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const cta = t => `<a class="btn" href="${AFF}" target="_blank" rel="nofollow sponsored noopener">${esc(t)}</a>`;
+const cta = (t, url) => `<a class="btn" href="${esc(url || AFF)}" target="_blank" rel="nofollow sponsored noopener">${esc(t)}</a>`;
 const disc = () => `<p class="disclosure">⚠️ Aviso de afiliado: ${DISCLOSURE}</p>`;
 
 function card(p){
@@ -181,7 +197,7 @@ function post(slug){
     <h2>Dicas de uso</h2><ul>${p.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <h2>Opções para conferir</h2>
     <p class="note">Valores, ofertas e disponibilidade mudam com frequência. Confira sempre as informações atualizadas na página do produto.</p>
-    ${p.picks.map(k=>`<div class="pick"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p>${cta(k[2])}</div>`).join("")}
+    ${p.picks.map(k=>`<div class="pick"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p>${cta(k[2], k[3])}</div>`).join("")}
     <p class="note">${DISCLOSURE} Os links acima são links de afiliado: se você comprar por eles, podemos receber uma comissão, sem custo adicional para você.</p>
   </article>
   <h2 class="sec" style="max-width:820px;margin:0 auto 14px">Continue lendo</h2>
@@ -191,7 +207,7 @@ function post(slug){
 function sobre(){
   app.innerHTML = `<div class="wrap"><div class="legal">
   <h1>Sobre Nós</h1>
-  <p>O <strong>Guia de Achados</strong> é um portal de curadoria e guias de compra criado para ajudar você a decidir melhor antes de comprar. Nosso foco: achados úteis, tecnologia, casa, cuidados pessoais e itens para o dia a dia.</p>
+  <p>O <strong>Guia de Achados</strong> é um portal de curadoria e guias de compra criado por <strong>Janiele Nascimento</strong> para ajudar você a decidir melhor antes de comprar. Nosso foco: achados úteis, tecnologia, casa, cuidados pessoais e itens para o dia a dia.</p>
   <h2>Como funciona a nossa curadoria</h2>
   <p>Cada guia parte de uma pergunta simples: o que a pessoa precisa saber para escolher bem? Pesquisamos especificações, critérios técnicos e pontos de atenção comuns da categoria, e organizamos tudo em linguagem clara, com prós, contras, para quem o produto é indicado e dicas de uso.</p>
   <p>Nossa curadoria é <strong>independente</strong>: nenhuma marca paga para aparecer ou para influenciar o conteúdo editorial. Quando um guia cita um tipo de produto, a escolha segue o critério de utilidade para o leitor.</p>
@@ -200,7 +216,7 @@ function sobre(){
   <h2>Preços e disponibilidade</h2>
   <p>Não exibimos preços aqui porque eles mudam o tempo todo. Use os botões “Ver preço na Amazon” para conferir valor, frete, estoque e condições atualizados na página do produto.</p>
   <h2>Contato</h2>
-  <p>Sugestões, correções ou dúvidas: <strong>[SEU-EMAIL-DE-CONTATO]</strong>. Instagram: <strong>@guiadeachados</strong>.</p>
+  <p>Sugestões, correções ou dúvidas: <strong>janiele.nascimento.2426@gmail.com</strong>. TikTok: <strong>@guiadeachados_4</strong>.</p>
   </div></div>`;
 }
 
@@ -210,7 +226,7 @@ function privacidade(){
   <p class="meta">Última atualização: dezembro de 2026</p>
   <p>Esta política explica como o Guia de Achados trata dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
   <h2>1. Quem é o controlador</h2>
-  <p>Controlador: <strong>[SEU-NOME-OU-RAZÃO-SOCIAL]</strong>. Contato do encarregado/titular: <strong>[SEU-EMAIL-DE-CONTATO]</strong>.</p>
+  <p>Controlador: <strong>Janiele Nascimento</strong>. Contato do encarregado/titular: <strong>janiele.nascimento.2426@gmail.com</strong>.</p>
   <h2>2. Dados que podemos coletar</h2>
   <p>Dados de navegação (endereço IP, tipo de navegador e dispositivo, páginas acessadas, data e hora) e dados que você fornecer voluntariamente, como ao entrar em contato conosco por e-mail.</p>
   <h2>3. Finalidades e bases legais</h2>
@@ -224,7 +240,7 @@ function privacidade(){
   <h2>7. Armazenamento e segurança</h2>
   <p>Mantemos os dados pelo tempo necessário para as finalidades descritas ou conforme exigido por lei, e adotamos medidas técnicas e administrativas razoáveis para protegê-los.</p>
   <h2>8. Seus direitos (LGPD, art. 18)</h2>
-  <p>Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento. Para exercer seus direitos, escreva para <strong>[SEU-EMAIL-DE-CONTATO]</strong>. Você também pode contatar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+  <p>Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento. Para exercer seus direitos, escreva para <strong>janiele.nascimento.2426@gmail.com</strong>. Você também pode contatar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
   <h2>9. Crianças e adolescentes</h2>
   <p>O site não é direcionado a menores de 18 anos e não coleta intencionalmente dados deles.</p>
   <h2>10. Alterações</h2>
@@ -253,7 +269,7 @@ function termos(){
   <h2>8. Uso adequado</h2>
   <p>Você concorda em não usar o site para fins ilícitos, tentar comprometer sua segurança ou coletar dados de forma automatizada sem autorização.</p>
   <h2>9. Alterações e lei aplicável</h2>
-  <p>Podemos alterar estes termos a qualquer momento. Estes termos são regidos pelas leis da República Federativa do Brasil. Contato: <strong>[SEU-EMAIL-DE-CONTATO]</strong>.</p>
+  <p>Podemos alterar estes termos a qualquer momento. Estes termos são regidos pelas leis da República Federativa do Brasil. Contato: <strong>janiele.nascimento.2426@gmail.com</strong>.</p>
   </div></div>`;
 }
 
