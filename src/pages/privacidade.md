@@ -9,7 +9,7 @@ Esta política explica como o Guia de Achados trata dados pessoais, em conformid
 
 ## 1. Quem é o controlador
 
-Controlador: **[SEU-NOME-OU-RAZÃO-SOCIAL]**. Contato do encarregado/titular: **[SEU-EMAIL-DE-CONTATO]**.
+Controlador: **Janiele Nascimento**. Contato do encarregado/titular: **janiele.nascimento.2426@gmail.com**.
 
 ## 2. Dados que podemos coletar
 

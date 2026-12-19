@@ -4,13 +4,13 @@ export const site = {
   description:
     'Guias de compra e curadoria independente de produtos para casa, tecnologia, cuidados pessoais e dia a dia.',
   instagram: '@guiadeachados',
-  contactEmail: '[SEU-EMAIL-DE-CONTATO]',
+  contactEmail: 'janiele.nascimento.2426@gmail.com',
 
   /** Frase obrigatória do Programa de Associados da Amazon. Não altere. */
   disclosure: 'Como Associado da Amazon, eu ganho com compras qualificadas.',
 
   /** Link usado nos botões que não tiverem URL própria no guia. */
-  defaultAffiliateUrl: '#LINK-AFILIADO-AMAZON',
+  defaultAffiliateUrl: 'https://www.amazon.com.br/?tag=guiadeachad00-20',
 } as const;
 
 export const categories = {

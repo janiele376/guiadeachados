@@ -39,4 +39,4 @@ Você concorda em não usar o site para fins ilícitos, tentar comprometer sua s
 
 ## 9. Alterações e lei aplicável
 
-Podemos alterar estes termos a qualquer momento. Estes termos são regidos pelas leis da República Federativa do Brasil. Contato: **[SEU-EMAIL-DE-CONTATO]**.
+Podemos alterar estes termos a qualquer momento. Estes termos são regidos pelas leis da República Federativa do Brasil. Contato: **janiele.nascimento.2426@gmail.com**.
