@@ -71,6 +71,15 @@ Cada produto é um arquivo em `src/content/produtos/` com `title`, `description`
 - **Tirar de um guia:** remova o nome da lista `picks` do guia.
 - **Excluir de vez:** apague o arquivo do produto e tire-o de todos os `picks`, senão o build acusa erro.
 
+### Imagem do produto
+
+O produto tem um campo opcional `image`. Use só imagens permitidas pelo Programa de Associados:
+
+- o endereço da imagem gerado pelo **SiteStripe** (opção "Imagem" na página do produto; copie o `src="..."` e coloque `https:` na frente se começar com `//`), ou
+- uma foto que **você mesma** tirou do produto (envie pelo painel).
+
+Nunca salve a foto da página da Amazon para subir no site. Sem `image`, o cartão aparece só com texto.
+
 ### Link de afiliado padrão
 
 Se `url` estiver vazio no produto, vale o `defaultAffiliateUrl` de `src/config/site.ts`.
@@ -116,7 +125,7 @@ No Vercel o login exige um servidor OAuth próprio, então o Netlify é o caminh
 - A frase "Como Associado da Amazon, eu ganho com compras qualificadas." aparece na barra do topo, no início de cada guia e no rodapé (vem de `site.disclosure`).
 - Não coloque preços em reais em nenhum texto. Use botões como "Ver preço na Amazon".
 - Todo botão de afiliado já sai com `target="_blank"` e `rel="nofollow sponsored noopener"`.
-- Não use logotipos nem imagens oficiais da Amazon. Só use imagens de produtos pelas ferramentas oficiais do programa (como o SiteStripe), nunca copiando da página.
+- Não use logotipos da Amazon. Só use imagens de produtos pelas ferramentas oficiais do programa (como o SiteStripe) ou fotos suas, nunca copiando da página.
 - Não afirme que testou um produto se não testou.
 - Mantenha conteúdo real publicado antes de depender da aprovação no programa.
 

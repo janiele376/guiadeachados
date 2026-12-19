@@ -77,3 +77,8 @@ collections:
         options: ["Ver preço na Amazon", "Conferir oferta atual", "Ver opções na Amazon"]
         default: "Ver preço na Amazon"
       - { name: url, label: Link de afiliado (deixe vazio para usar o padrão do site), widget: string, required: false }
+      - name: image
+        label: Imagem do produto
+        widget: image
+        required: false
+        hint: "Use o link da imagem gerado pelo SiteStripe (Amazon > Imagem) ou envie uma foto SUA do produto. Não copie fotos da página da Amazon."

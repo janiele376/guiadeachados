@@ -30,6 +30,7 @@ const produtos = defineCollection({
     description: z.string(),
     cta: z.string().default('Ver preço na Amazon'),
     url: z.string().optional(), // link de afiliado; vazio = usa o padrão do site
+    image: z.string().optional(), // imagem do produto (link do SiteStripe ou foto própria)
   }),
 });
 
