@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import GuideCard from './GuideCard.astro';
+
+interface Props {
+  guides: CollectionEntry<'guias'>[];
+  /** habilita o filtro por texto (?q=) */
+  searchable?: boolean;
+}
+
+const { guides, searchable = false } = Astro.props;
+---
+
+{searchable && <p id="result-info" class="info" hidden></p>}
+<div class="grid" id="guide-grid">
+  {guides.map((g) => <GuideCard guide={g} />)}
+</div>
+{guides.length === 0 && <div class="empty">Ainda não há guias nesta categoria.</div>}
+{searchable && <div id="no-results" class="empty" hidden>Nenhum guia encontrado. Tente outra palavra ou categoria.</div>}
+
+{
+  searchable && (
+    <script>
+      const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const params = new URLSearchParams(location.search);
+      const q = (params.get('q') ?? '').trim();
+      const input = document.getElementById('site-search') as HTMLInputElement | null;
+      if (input) input.value = q;
+
+      if (q) {
+        const n = norm(q);
+        const cards = document.querySelectorAll<HTMLElement>('[data-guide]');
+        let found = 0;
+        cards.forEach((c) => {
+          const match = (c.dataset.search ?? '').includes(n);
+          c.hidden = !match;
+          if (match) found++;
+        });
+        const info = document.getElementById('result-info');
+        if (info) {
+          info.hidden = false;
+          info.textContent = `Resultados para “${q}”: ${found}`;
+        }
+        document.getElementById('no-results')?.toggleAttribute('hidden', found > 0);
+      }
+    </script>
+  )
+}
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .grid :global([hidden]) {
+    display: none;
+  }
+  .info {
+    font: 13px var(--font-ui);
+    color: var(--muted);
+  }
+</style>

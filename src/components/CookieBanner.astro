@@ -1,0 +1,56 @@
+---
+---
+
+<div id="cookie" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies para melhorar sua experiência e medir o uso do site. Ao continuar, você concorda com a nossa{' '}
+    <a href="/privacidade/">Política de Privacidade</a>.
+  </p>
+  <button class="btn" id="cookie-ok" type="button">Entendi</button>
+</div>
+
+<script>
+  const KEY = 'ga_cookie_ok';
+  const box = document.getElementById('cookie');
+  let accepted = false;
+  try {
+    accepted = localStorage.getItem(KEY) === '1';
+  } catch {}
+  if (box && !accepted) box.hidden = false;
+  document.getElementById('cookie-ok')?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(KEY, '1');
+    } catch {}
+    if (box) box.hidden = true;
+  });
+</script>
+
+<style>
+  #cookie {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    border-radius: 12px;
+    padding: 14px 16px;
+    z-index: 50;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    font: 14px/1.5 var(--font-ui);
+  }
+  #cookie[hidden] {
+    display: none;
+  }
+  p {
+    margin: 0;
+    flex: 1;
+    min-width: 220px;
+  }
+</style>

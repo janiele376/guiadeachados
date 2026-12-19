@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  cta: string;
+  url?: string;
+}
+
+const { title, description, cta, url } = Astro.props;
+const href = url && url.trim() !== '' ? url : site.defaultAffiliateUrl;
+---
+
+<div class="pick">
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <a class="btn" href={href} target="_blank" rel="nofollow sponsored noopener">
+    {cta} <Icon name="lucide:external-link" size={16} />
+  </a>
+</div>
+
+<style>
+  .pick {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+    background: var(--pick-bg);
+  }
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--brand);
+  }
+  p {
+    margin: 6px 0 12px;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../config/site';
+---
+
+<p class="notice">
+  <Icon name="lucide:info" size={18} />
+  <span><strong>Aviso de afiliado:</strong> {site.disclosure}</span>
+</p>
+
+<style>
+  .notice {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: var(--notice-bg);
+    border: 1px solid var(--notice-line);
+    color: var(--notice-ink);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font: 600 14px/1.5 var(--font-ui);
+    margin: 0 0 20px;
+  }
+  .notice :global(svg) {
+    flex: none;
+    margin-top: 2px;
+  }
+</style>

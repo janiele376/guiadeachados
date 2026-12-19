@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import { categories } from '../config/site';
+
+interface Props {
+  guide: CollectionEntry<'guias'>;
+}
+
+const { guide } = Astro.props;
+const { data } = guide;
+const cat = categories[data.category];
+const date = data.date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// texto normalizado (sem acento, minúsculo) usado pela busca
+const search = [data.title, data.excerpt, data.intro, guide.body ?? '']
+  .join(' ')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase();
+---
+
+<article class="card" data-guide data-search={search}>
+  <div class="thumb" style={`background:${cat.color}`}>
+    <Icon name={`lucide:${data.icon}`} size={56} stroke-width={1.5} />
+  </div>
+  <div class="body">
+    <a class="tag" href={`/categoria/${data.category}/`}>{cat.name}</a>
+    <h3>{data.title}</h3>
+    <p>{data.excerpt}</p>
+    <span class="meta">
+      <Icon name="lucide:calendar" size={14} />{date}
+      <Icon name="lucide:clock" size={14} />{data.readTime} min de leitura
+    </span>
+    <a class="btn btn--dark" href={`/guias/${guide.id}/`}>Ler guia <Icon name="lucide:arrow-right" size={16} /></a>
+  </div>
+</article>
+
+<style>
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .thumb {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand);
+  }
+  .body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    align-items: flex-start;
+  }
+  .tag {
+    font: 700 12px/1 var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--amber-dark);
+    text-decoration: none;
+  }
+  h3 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    color: var(--brand);
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    font: 13px var(--font-ui);
+    color: var(--muted);
+  }
+  .meta :global(svg:not(:first-child)) {
+    margin-left: 8px;
+  }
+</style>

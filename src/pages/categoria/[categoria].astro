@@ -1,0 +1,27 @@
+---
+import { getPublishedGuides } from '../../lib/guides';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
+import GuideGrid from '../../components/GuideGrid.astro';
+import { categories, categoryKeys } from '../../config/site';
+
+export function getStaticPaths() {
+  return categoryKeys.map((categoria) => ({ params: { categoria } }));
+}
+
+const { categoria } = Astro.params;
+const cat = categories[categoria as keyof typeof categories];
+const guides = (await getPublishedGuides()).filter((g) => g.data.category === categoria);
+---
+
+<BaseLayout title={cat.name} description={`Guias de compra: ${cat.description}`}>
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">{cat.name}</h1>
+      <AffiliateNotice />
+      <CategoryChips active={categoria} />
+      <GuideGrid guides={guides} searchable />
+    </div>
+  </section>
+</BaseLayout>

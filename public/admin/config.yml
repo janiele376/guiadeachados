@@ -1,0 +1,79 @@
+# Painel de administração (Decap CMS) -> acesse /admin/ no site publicado.
+# Cada alteração feita no painel vira um commit no GitHub, e o Netlify/Vercel republica o site sozinho.
+backend:
+  name: github
+  repo: janiele376/guiadeachados
+  branch: main
+
+locale: pt
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: guias
+    label: Guias e Reviews
+    label_singular: Guia
+    folder: src/content/guias
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} ({{category}})"
+    fields:
+      - { name: draft, label: "Rascunho (marque para NÃO publicar ainda)", widget: boolean, default: false }
+      - { name: title, label: Título do guia, widget: string, hint: "Ex.: Como escolher uma air fryer: o que realmente importa" }
+      - { name: excerpt, label: Resumo (aparece no card e no Google), widget: text, hint: "1 ou 2 frases." }
+      - name: category
+        label: Categoria
+        widget: select
+        options:
+          - { label: Casa, value: casa }
+          - { label: Tech, value: tech }
+          - { label: Cuidados Pessoais, value: cuidados }
+          - { label: Dia a Dia, value: dia }
+      - { name: icon, label: "Ícone (nome do Lucide, ex. headphones)", widget: string, default: shopping-bag, hint: "Escolha em https://lucide.dev/icons e copie o nome" }
+      - { name: date, label: Data de publicação, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: readTime, label: Tempo de leitura (minutos), widget: number, value_type: int, min: 1, default: 5 }
+      - { name: intro, label: Introdução, widget: text, hint: "Aparece em destaque no começo do guia." }
+      - { name: who, label: Para quem é indicado, widget: text }
+      - name: body
+        label: "Conteúdo (use ## para cada subtítulo)"
+        widget: markdown
+        hint: "Explique os critérios de escolha. Cada ## vira uma seção do guia."
+        default: "## Primeiro critério de escolha\n\nEscreva aqui.\n\n## Segundo critério de escolha\n\nEscreva aqui.\n\n## Terceiro critério de escolha\n\nEscreva aqui.\n"
+      - { name: pros, label: Prós, widget: list, required: false, field: { name: item, label: Item, widget: string } }
+      - { name: cons, label: Contras, widget: list, required: false, field: { name: item, label: Item, widget: string } }
+      - { name: tips, label: Dicas de uso, widget: list, required: false, field: { name: item, label: Item, widget: string } }
+      - name: picks
+        label: Produtos deste guia (botões de afiliado)
+        label_singular: produto
+        widget: list
+        required: false
+        hint: "Cadastre o produto primeiro em 'Produtos' e depois escolha aqui."
+        field:
+          name: produto
+          label: Produto
+          widget: relation
+          collection: produtos
+          search_fields: [title]
+          value_field: "{{slug}}"
+          display_fields: [title]
+
+  - name: produtos
+    label: Produtos
+    label_singular: Produto
+    folder: src/content/produtos
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Nome do produto, widget: string }
+      - { name: description, label: Descrição curta, widget: text }
+      - name: cta
+        label: Texto do botão
+        widget: select
+        options: ["Ver preço na Amazon", "Conferir oferta atual", "Ver opções na Amazon"]
+        default: "Ver preço na Amazon"
+      - { name: url, label: Link de afiliado (deixe vazio para usar o padrão do site), widget: string, required: false }

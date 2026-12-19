@@ -1,0 +1,64 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  pros: string[];
+  cons: string[];
+}
+
+const { pros, cons } = Astro.props;
+---
+
+<div class="pc">
+  <div class="box pros">
+    <h4><Icon name="lucide:thumbs-up" size={18} /> Prós</h4>
+    <ul>{pros.map((p) => <li>{p}</li>)}</ul>
+  </div>
+  <div class="box cons">
+    <h4><Icon name="lucide:thumbs-down" size={18} /> Contras</h4>
+    <ul>{cons.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</div>
+
+<style>
+  .pc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  @media (max-width: 640px) {
+    .pc {
+      grid-template-columns: 1fr;
+    }
+  }
+  .box {
+    border-radius: 12px;
+    padding: 14px 16px;
+    font: 15px/1.6 var(--font-ui);
+  }
+  .pros {
+    background: var(--pros-bg);
+    border: 1px solid var(--pros-line);
+  }
+  .cons {
+    background: var(--cons-bg);
+    border: 1px solid var(--cons-line);
+  }
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 6px;
+  }
+  .pros h4 {
+    color: var(--ok);
+  }
+  .cons h4 {
+    color: var(--no);
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+</style>

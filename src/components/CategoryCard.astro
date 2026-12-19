@@ -1,0 +1,51 @@
+---
+import { Icon } from 'astro-icon/components';
+import { categories, type CategoryKey } from '../config/site';
+
+interface Props {
+  slug: CategoryKey;
+}
+
+const { slug } = Astro.props;
+const cat = categories[slug];
+---
+
+<a class="cat" href={`/categoria/${slug}/`}>
+  <span class="ic" style={`background:${cat.color}`}><Icon name={`lucide:${cat.icon}`} size={26} /></span>
+  <h3>{cat.name}</h3>
+  <p>{cat.description}</p>
+</a>
+
+<style>
+  .cat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+  }
+  .cat:hover {
+    border-color: var(--amber);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .ic {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    color: var(--brand);
+  }
+  h3 {
+    margin: 10px 0 4px;
+    font-size: 18px;
+    color: var(--brand);
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font: 14px/1.5 var(--font-ui);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { getPublishedGuides } from '../lib/guides';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateNotice from '../components/AffiliateNotice.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import GuideGrid from '../components/GuideGrid.astro';
+import { categoryKeys, site } from '../config/site';
+
+const guides = await getPublishedGuides();
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <h1>{site.tagline}</h1>
+      <p>
+        Guias de compra e comparativos para casa, tecnologia, cuidados pessoais e dia a dia. Explicamos o que observar
+        antes de comprar, sem enrolação.
+      </p>
+      <a class="btn" href="/guias/">Ver todos os guias</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <AffiliateNotice />
+      <h2 class="section-title">Categorias</h2>
+      <div class="cats">{categoryKeys.map((k) => <CategoryCard slug={k} />)}</div>
+    </div>
+  </section>
+
+  {
+    guides.length === 0 ? (
+      <section class="section">
+        <div class="container">
+          <div class="empty">Os primeiros guias estão a caminho. Volte em breve!</div>
+        </div>
+      </section>
+    ) : (
+      <>
+        <section class="section">
+          <div class="container">
+            <h2 class="section-title">Destaques</h2>
+            <GuideGrid guides={guides.slice(0, 3)} />
+          </div>
+        </section>
+
+        {guides.length > 3 && (
+          <section class="section">
+            <div class="container">
+              <h2 class="section-title">Últimos guias publicados</h2>
+              <GuideGrid guides={guides} />
+            </div>
+          </section>
+        )}
+      </>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(227, 162, 74, 0.35), transparent 45%),
+      linear-gradient(135deg, #5a3720, #7a4b2c);
+    color: #fff;
+    padding: 54px 0;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    letter-spacing: -1px;
+  }
+  .hero p {
+    max-width: 640px;
+    font-size: 18px;
+    opacity: 0.92;
+    margin: 0 0 22px;
+  }
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+</style>

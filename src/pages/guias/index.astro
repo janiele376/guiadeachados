@@ -1,0 +1,20 @@
+---
+import { getPublishedGuides } from '../../lib/guides';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
+import GuideGrid from '../../components/GuideGrid.astro';
+
+const guides = await getPublishedGuides();
+---
+
+<BaseLayout title="Guias e Reviews" description="Todos os guias de compra e reviews do Guia de Achados.">
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Guias e Reviews</h1>
+      <AffiliateNotice />
+      <CategoryChips active="todas" />
+      <GuideGrid guides={guides} searchable />
+    </div>
+  </section>
+</BaseLayout>

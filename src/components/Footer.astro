@@ -1,0 +1,66 @@
+---
+import { site } from '../config/site';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>{site.name}</h4>
+        <p>Curadoria independente de achados úteis, tecnologia, casa e dia a dia.</p>
+      </div>
+      <div>
+        <h4>Navegue</h4>
+        <p>
+          <a href="/">Início</a><br />
+          <a href="/guias/">Guias e Reviews</a><br />
+          <a href="/sobre/">Sobre Nós</a>
+        </p>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <p>
+          <a href="/privacidade/">Política de Privacidade</a><br />
+          <a href="/termos/">Termos de Uso</a>
+        </p>
+      </div>
+    </div>
+    <p class="disc">{site.disclosure}</p>
+    <p>
+      Este site participa do Programa de Associados da Amazon e não é operado, patrocinado ou endossado pela Amazon.
+      Amazon e marcas relacionadas pertencem aos seus respectivos titulares. As informações dos produtos, inclusive
+      preços e disponibilidade, podem mudar e devem ser conferidas na página do produto.
+    </p>
+    <p>&copy; {year} {site.name}. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--brand);
+    color: #e9d9c4;
+    margin-top: 50px;
+    padding: 34px 0 24px;
+    font: 14px/1.6 var(--font-ui);
+  }
+  a {
+    color: #fff;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  h4 {
+    color: #fff;
+    margin: 0 0 8px;
+  }
+  .disc {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-weight: 600;
+    color: #fff;
+  }
+</style>

@@ -1,0 +1,20 @@
+{
+  "name": "guia-de-achados",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=18.20.0"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@iconify-json/lucide": "^1.2.168",
+    "astro": "^7.5.2",
+    "astro-icon": "^1.2.0"
+  }
+}

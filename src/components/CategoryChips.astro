@@ -1,0 +1,39 @@
+---
+import { categories } from '../config/site';
+
+interface Props {
+  active?: string;
+}
+
+const { active = 'todas' } = Astro.props;
+const items = [{ key: 'todas', name: 'Todas', href: '/guias/' }].concat(
+  Object.entries(categories).map(([key, c]) => ({ key, name: c.name, href: `/categoria/${key}/` })),
+);
+---
+
+<div class="chips">
+  {items.map((i) => <a href={i.href} class:list={['chip', { on: i.key === active }]}>{i.name}</a>)}
+</div>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font: 600 14px var(--font-ui);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .chip.on {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+  }
+</style>

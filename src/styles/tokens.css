@@ -1,0 +1,39 @@
+:root {
+  /* paleta da logo */
+  --bg: #f6eee1;
+  --card: #fffaf2;
+  --ink: #3a2418;
+  --muted: #7d6a58;
+  --brand: #4a2c1a;
+  --brand-dark: #2e190d;
+  --amber: #e3a24a;
+  --amber-dark: #b8701f;
+  --line: #eadcc6;
+  --sage: #8fae8b;
+  --terra: #d98b6f;
+  --ok: #4f7a54;
+  --no: #b5533c;
+
+  --notice-bg: #fdf0d3;
+  --notice-line: #ecc98a;
+  --notice-ink: #6b430f;
+  --pros-bg: #eaf1e4;
+  --pros-line: #c4d7bd;
+  --cons-bg: #fbebe3;
+  --cons-line: #efc7b6;
+  --pick-bg: #fdf6e9;
+
+  /* fundo das miniaturas por categoria */
+  --cat-casa: #f6e0b8;
+  --cat-tech: #f0d9c6;
+  --cat-cuidados: #f6d5c8;
+  --cat-dia: #dfe8d3;
+
+  --font-text: Georgia, 'Times New Roman', serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --container: 1100px;
+  --reading: 820px;
+}

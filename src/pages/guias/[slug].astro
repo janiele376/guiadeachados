@@ -1,0 +1,143 @@
+---
+import { getEntries, render } from 'astro:content';
+import { getPublishedGuides } from '../../lib/guides';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import ProductPick from '../../components/ProductPick.astro';
+import GuideGrid from '../../components/GuideGrid.astro';
+import { categories, site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const guides = await getPublishedGuides();
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide, all: guides },
+  }));
+}
+
+const { guide, all } = Astro.props;
+const { data } = guide;
+const { Content } = await render(guide);
+const cat = categories[data.category];
+const products = await getEntries(data.picks);
+const date = data.date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const related = [
+  ...all.filter((g) => g.data.category === data.category && g.id !== guide.id),
+  ...all.filter((g) => g.data.category !== data.category && g.id !== guide.id),
+].slice(0, 2);
+---
+
+<BaseLayout title={data.title} description={data.excerpt}>
+  <div class="container">
+    <article class="post">
+      <AffiliateNotice />
+      <a class="tag" href={`/categoria/${data.category}/`}>{cat.name}</a>
+      <h1>{data.title}</h1>
+      <p class="meta">Publicado em {date} · {data.readTime} min de leitura</p>
+      <p class="lead">{data.intro}</p>
+
+      <h2>Para quem é indicado</h2>
+      <p>{data.who}</p>
+
+      <div class="body"><Content /></div>
+
+      {
+        (data.pros.length > 0 || data.cons.length > 0) && (
+          <>
+            <h2>Prós e contras</h2>
+            <ProsCons pros={data.pros} cons={data.cons} />
+          </>
+        )
+      }
+
+      {
+        data.tips.length > 0 && (
+          <>
+            <h2>Dicas de uso</h2>
+            <ul>
+              {data.tips.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+
+      {
+        products.length > 0 && (
+          <>
+            <h2>Opções para conferir</h2>
+            <p class="note">
+              Valores, ofertas e disponibilidade mudam com frequência. Confira sempre as informações atualizadas na
+              página do produto.
+            </p>
+            {products.map((p) => (
+              <ProductPick {...p.data} />
+            ))}
+            <p class="note">
+              {site.disclosure} Os links acima são links de afiliado: se você comprar por eles, podemos receber uma
+              comissão, sem custo adicional para você.
+            </p>
+          </>
+        )
+      }
+    </article>
+
+    {
+      related.length > 0 && (
+        <div class="related">
+          <h2 class="section-title">Continue lendo</h2>
+          <GuideGrid guides={related} />
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .post {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(18px, 4vw, 40px);
+    max-width: var(--reading);
+    margin: 28px auto;
+  }
+  .tag {
+    font: 700 12px/1 var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--amber-dark);
+    text-decoration: none;
+  }
+  h1 {
+    font-size: clamp(26px, 4.5vw, 38px);
+    line-height: 1.2;
+    color: var(--brand);
+    margin: 6px 0 10px;
+    letter-spacing: -0.8px;
+  }
+  .post :global(h2) {
+    color: var(--brand);
+    margin: 30px 0 8px;
+    font-size: 23px;
+  }
+  .meta {
+    font: 13px var(--font-ui);
+    color: var(--muted);
+  }
+  .lead {
+    font-size: 19px;
+    color: #5a4636;
+  }
+  .note {
+    font: 13px/1.5 var(--font-ui);
+    color: var(--muted);
+  }
+  .related {
+    max-width: var(--reading);
+    margin: 0 auto;
+  }
+</style>

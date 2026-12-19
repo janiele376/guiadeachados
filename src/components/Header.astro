@@ -1,0 +1,110 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../config/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Início', active: path === '/' },
+  { href: '/guias/', label: 'Guias e Reviews', active: path.startsWith('/guias') || path.startsWith('/categoria') },
+  { href: '/sobre/', label: 'Sobre Nós', active: path.startsWith('/sobre') },
+];
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="/">
+      <img src="/images/logo.jpg" alt="" width="46" height="46" />
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Principal">
+      {links.map((l) => <a href={l.href} class:list={{ on: l.active }}>{l.label}</a>)}
+    </nav>
+    <form class="search" action="/guias/" method="get" role="search">
+      <label class="sr-only" for="site-search">Buscar nos guias</label>
+      <input id="site-search" name="q" type="search" placeholder="Buscar guias..." />
+      <button type="submit" aria-label="Buscar"><Icon name="lucide:search" size={18} /></button>
+    </form>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 800 22px/1 var(--font-ui);
+    letter-spacing: -0.5px;
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .brand img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  nav a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  nav a:hover,
+  nav a.on {
+    background: #f8e6c8;
+    color: var(--brand);
+  }
+  .search {
+    display: flex;
+    gap: 6px;
+  }
+  @media (max-width: 720px) {
+    nav,
+    .search {
+      flex: 1 1 100%;
+    }
+    .search input {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  .search input {
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 15px;
+    min-width: 180px;
+  }
+  .search button {
+    display: grid;
+    place-items: center;
+    padding: 0 12px;
+    border: 0;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+</style>

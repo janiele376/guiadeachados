@@ -1,0 +1,23 @@
+---
+// Usado pelas páginas em Markdown (Sobre, Privacidade, Termos).
+import BaseLayout from './BaseLayout.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <div class="container">
+    <div class="prose-page">
+      <h1>{frontmatter.title}</h1>
+      {frontmatter.updated && <p class="updated">Última atualização: {frontmatter.updated}</p>}
+      <slot />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .updated {
+    font: 13px var(--font-ui);
+    color: var(--muted);
+  }
+</style>
