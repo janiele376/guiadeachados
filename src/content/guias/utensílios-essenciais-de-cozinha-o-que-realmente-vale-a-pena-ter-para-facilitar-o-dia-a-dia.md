@@ -5,7 +5,7 @@ title: "Utensílios essenciais de cozinha: o que realmente vale a pena ter para
 excerpt: Como escolher ferramentas duráveis, práticas e fáceis de limpar — como
   amassadores em inox e espátulas — sem encher a gaveta de itens inúteis.
 category: casa
-icon: casa
+icon: house
 date: 2026-12-19
 readTime: 5
 intro: Ter uma cozinha prática não significa acumular dezenas de apetrechos
@@ -35,24 +35,24 @@ tips:
 picks:
   - amassador-de-batata-e-legumes-em-aço-inox-manual
 ---
-\## Priorize materiais duráveis (aço inox e silicone)
+## Priorize materiais duráveis (aço inox e silicone)
 
 Utensílios de plástico fino costumam manchar, derreter perto do calor ou quebrar com pouca pressão. Optar por aço inox nas peças que exigem esforço manual — como amassadores, conchas e escumadeiras — garante muito mais vida útil, higiene e resistência para o dia a dia.
 
 
 
-\## Ergonomia e segurança no manuseio
+## Ergonomia e segurança no manuseio
 
 Antes de escolher qualquer ferramenta manual, observe o cabo. Cabos ergonômicos com proteção anticalor evitam desconforto na mão durante preparos mais pesados (como amassar batatas cozidas, feijão ou abóbora) e reduzem o risco de escorregar perto do fogão.
 
 
 
-\## Versatilidade: menos volume, mais utilidade
+## Versatilidade: menos volume, mais utilidade
 
 Um bom utensílio resolve mais de uma tarefa na cozinha. Um amassador de inox com base perfurada, por exemplo, não serve só para purê de batata: funciona perfeitamente para macaxeira, abóbora, banana, abacate e até para engrossar o caldo do feijão direto na panela.
 
 
 
-\## Facilidade na hora de limpar
+## Facilidade na hora de limpar
 
 Evite peças cheias de frestas, molas complicadas ou encaixes que acumulam restos de comida. Quanto mais simples, inteiriço e vazado for o design da peça, mais rápido você lava, higieniza e guarda na gaveta.
