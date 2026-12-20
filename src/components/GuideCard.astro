@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Icon } from 'astro-icon/components';
 import { categories } from '../config/site';
+import { lucideIcon } from '../lib/icons';
 
 interface Props {
   guide: CollectionEntry<'guias'>;
@@ -22,7 +23,7 @@ const search = [data.title, data.excerpt, data.intro, guide.body ?? '']
 
 <article class="card" data-guide data-search={search}>
   <div class="thumb" style={`background:${cat.color}`}>
-    <Icon name={`lucide:${data.icon}`} size={56} stroke-width={1.5} />
+    <Icon name={lucideIcon(data.icon)} size={56} stroke-width={1.5} />
   </div>
   <div class="body">
     <a class="tag" href={`/categoria/${data.category}/`}>{cat.name}</a>

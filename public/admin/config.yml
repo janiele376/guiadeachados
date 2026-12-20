@@ -31,7 +31,59 @@ collections:
           - { label: Tech, value: tech }
           - { label: Cuidados Pessoais, value: cuidados }
           - { label: Dia a Dia, value: dia }
-      - { name: icon, label: "Ícone (nome do Lucide, ex. headphones)", widget: string, default: shopping-bag, hint: "Escolha em https://lucide.dev/icons e copie o nome" }
+      - name: icon
+        label: Ícone do guia
+        widget: select
+        default: shopping-bag
+        hint: "Escolha na lista. Aparece no card do guia."
+        options:
+          - { label: "Casa", value: house }
+          - { label: "Panela / air fryer", value: cooking-pot }
+          - { label: "Cozinha / talheres", value: utensils }
+          - { label: "Café", value: coffee }
+          - { label: "Garrafa / copo", value: cup-soda }
+          - { label: "Liquidificador / batedeira", value: blend }
+          - { label: "Geladeira", value: refrigerator }
+          - { label: "Ventilador", value: fan }
+          - { label: "Luminária", value: lamp }
+          - { label: "Sofá / sala", value: sofa }
+          - { label: "Quarto / cama", value: bed-double }
+          - { label: "Banheiro", value: bath }
+          - { label: "Robô / aspirador", value: bot }
+          - { label: "Fone de ouvido", value: headphones }
+          - { label: "Caixa de som", value: speaker }
+          - { label: "Celular", value: smartphone }
+          - { label: "Notebook", value: laptop }
+          - { label: "Monitor", value: monitor }
+          - { label: "TV", value: tv }
+          - { label: "Teclado", value: keyboard }
+          - { label: "Mouse", value: mouse }
+          - { label: "Impressora", value: printer }
+          - { label: "Câmera", value: camera }
+          - { label: "Relógio", value: watch }
+          - { label: "Games", value: gamepad-2 }
+          - { label: "Bateria / carregador", value: battery-charging }
+          - { label: "Tomada / cabo", value: plug }
+          - { label: "Energia", value: zap }
+          - { label: "Lanterna", value: flashlight }
+          - { label: "Barbeador / tesoura", value: scissors }
+          - { label: "Escova / beleza", value: brush }
+          - { label: "Beleza / cuidados", value: sparkles }
+          - { label: "Hidratação / líquidos", value: droplets }
+          - { label: "Saúde / vitaminas", value: pill }
+          - { label: "Saúde / bem-estar", value: heart }
+          - { label: "Treino / academia", value: dumbbell }
+          - { label: "Roupas", value: shirt }
+          - { label: "Mochila", value: backpack }
+          - { label: "Viagem / mala", value: luggage }
+          - { label: "Guarda-chuva", value: umbrella }
+          - { label: "Carro", value: car }
+          - { label: "Ferramentas", value: wrench }
+          - { label: "Bebê", value: baby }
+          - { label: "Pets", value: dog }
+          - { label: "Livros / estudo", value: book-open }
+          - { label: "Presentes", value: gift }
+          - { label: "Compras (padrão)", value: shopping-bag }
       - { name: date, label: Data de publicação, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { name: readTime, label: Tempo de leitura (minutos), widget: number, value_type: int, min: 1, default: 5 }
       - { name: intro, label: Introdução, widget: text, hint: "Aparece em destaque no começo do guia." }
