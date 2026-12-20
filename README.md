@@ -56,8 +56,9 @@ npm run preview    # testa o resultado do build
 | Campo | O que é |
 |---|---|
 | `draft` | `true` = rascunho, não aparece no site |
+| `cover`, `coverAlt` | imagem de capa (opcional) e sua descrição |
 | `title`, `excerpt`, `intro`, `who` | textos do guia |
-| `category` | `casa`, `tech`, `cuidados` ou `dia` |
+| `category` | `casa`, `tech`, `cuidados`, `dia` ou `jogos` |
 | `icon` | nome de um ícone do Lucide (veja lucide.dev/icons) |
 | `pros`, `cons`, `tips`, `picks` | opcionais; a seção só aparece se tiver itens |
 | `picks` | lista de produtos do guia (nomes dos arquivos de `src/content/produtos/`, sem `.md`) |
@@ -134,3 +135,30 @@ As páginas de Privacidade e Termos são modelos gerais. Revise antes de publica
 ## Começando do zero
 
 O projeto vem sem guias e sem produtos (a home mostra "Os primeiros guias estão a caminho"). No build, os avisos "No files found" são normais enquanto as pastas estiverem vazias. Fluxo recomendado: cadastre os produtos em **Produtos**, depois crie o guia em **Guias e Reviews**, marque o rascunho se ainda não quiser publicar, e escolha os produtos na lista do guia.
+
+## Categorias
+
+Ficam em `src/config/site.ts`. Para criar uma nova: adicione o bloco lá, uma cor `--cat-nome` em `src/styles/tokens.css` e a opção na lista `category` de `public/admin/config.yml`.
+
+## Aviso de nova versão
+
+Quem está com o site aberto durante um deploy vê um aviso "Há uma versão nova do site" (confere `/version.json` a cada 2 minutos). Ver `src/components/UpdateNotice.astro`.
+
+## Atualizando o repositório com o admin em uso
+
+O painel grava commits direto no GitHub. Antes de enviar mudanças do computador, rode `git pull --rebase` e só depois `git push`. Não use `--force`.
+
+## Limites do Netlify (plano gratuito)
+
+O plano gratuito tem 300 créditos por mês. Cada deploy de produção custa 15 créditos (ou seja, cerca de 20 por mês); deploys que falham e deploys de prévia não custam. Banda custa 20 créditos por GB. Se os créditos acabam, todos os sites ficam fora do ar ("Site not available") até o início do próximo ciclo, e o plano gratuito não permite comprar créditos extras.
+
+**Cada clique em Publish no admin gera um commit e, portanto, um deploy.** Para publicar vários guias gastando um deploy só, use o admin em modo local:
+
+```bash
+npm run dev          # terminal 1
+npx decap-server     # terminal 2
+```
+
+Abra http://localhost:4321/admin/ (entra sem login). Os guias são gravados como arquivos no seu computador. Quando terminar, faça um `git pull --rebase`, um `git push` e pronto: um único deploy.
+
+Outra opção é pausar os builds em Project configuration > Developer settings > Continuous deployment > Build settings > Stopped builds. Com os builds pausados, nem o botão "Trigger deploy" funciona; volte para "Active builds" quando quiser publicar.

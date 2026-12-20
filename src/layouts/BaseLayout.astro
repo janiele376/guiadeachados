@@ -4,6 +4,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import UpdateNotice from '../components/UpdateNotice.astro';
 import { site } from '../config/site';
 
 interface Props {
@@ -24,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/images/logo.jpg" />
+    <link rel="icon" href="/images/logo-96.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
@@ -40,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <CookieBanner />
+    <UpdateNotice />
   </body>
 </html>
 

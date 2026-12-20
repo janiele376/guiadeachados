@@ -38,6 +38,12 @@ export const categories = {
     description: 'Praticidade para trabalho, estudo e deslocamento.',
     color: 'var(--cat-dia)',
   },
+  jogos: {
+    name: 'Jogos e Lazer',
+    icon: 'gamepad-2',
+    description: 'Games, hobbies e diversão para todas as idades.',
+    color: 'var(--cat-jogos)',
+  },
 } as const;
 
 export type CategoryKey = keyof typeof categories;

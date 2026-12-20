@@ -37,7 +37,7 @@ Mantemos os dados pelo tempo necessário para as finalidades descritas ou confor
 
 ## 8. Seus direitos (LGPD, art. 18)
 
-Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento. Para exercer seus direitos, escreva para **[SEU-EMAIL-DE-CONTATO]**. Você também pode contatar a Autoridade Nacional de Proteção de Dados (ANPD).
+Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento. Para exercer seus direitos, escreva para **janiele.nascimento.2426@gmail.com**. Você também pode contatar a Autoridade Nacional de Proteção de Dados (ANPD).
 
 ## 9. Crianças e adolescentes
 

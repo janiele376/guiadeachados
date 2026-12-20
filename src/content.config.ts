@@ -11,6 +11,8 @@ const guias = defineCollection({
     category: z.enum(categoryKeys),
     icon: z.string().default('shopping-bag'), // nome de um ícone do Lucide
     draft: z.boolean().default(false), // rascunho: não aparece no site
+    cover: z.string().optional(), // imagem de capa (foto sua ou imagem permitida pela Amazon)
+    coverAlt: z.string().optional(), // descrição da imagem (acessibilidade)
     date: z.coerce.date(),
     readTime: z.number().int().positive(),
     intro: z.string(),

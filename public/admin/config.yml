@@ -1,5 +1,8 @@
 # Painel de administração (Decap CMS) -> acesse /admin/ no site publicado.
 # Cada alteração feita no painel vira um commit no GitHub, e o Netlify/Vercel republica o site sozinho.
+# Só vale quando o admin é aberto em localhost (modo local, sem gastar deploys)
+local_backend: true
+
 backend:
   name: github
   repo: janiele376/guiadeachados
@@ -31,6 +34,13 @@ collections:
           - { label: Tech, value: tech }
           - { label: Cuidados Pessoais, value: cuidados }
           - { label: Dia a Dia, value: dia }
+          - { label: Jogos e Lazer, value: jogos }
+      - name: cover
+        label: Imagem de capa do guia
+        widget: image
+        required: false
+        hint: "Opcional. Use uma foto SUA ou o endereço de imagem gerado pelo SiteStripe. Não copie fotos da página da Amazon."
+      - { name: coverAlt, label: Descrição da imagem de capa (para acessibilidade), widget: string, required: false }
       - name: icon
         label: Ícone do guia
         widget: select
@@ -91,7 +101,7 @@ collections:
       - name: body
         label: "Conteúdo (use ## para cada subtítulo)"
         widget: markdown
-        hint: "Explique os critérios de escolha. Cada ## vira uma seção do guia."
+        hint: "Explique os critérios de escolha. Cada ## vira uma seção. Para colocar imagem no texto, use o botão de imagem do editor (foto sua ou do SiteStripe)."
         default: "## Primeiro critério de escolha\n\nEscreva aqui.\n\n## Segundo critério de escolha\n\nEscreva aqui.\n\n## Terceiro critério de escolha\n\nEscreva aqui.\n"
       - { name: pros, label: Prós, widget: list, required: false, field: { name: item, label: Item, widget: string } }
       - { name: cons, label: Contras, widget: list, required: false, field: { name: item, label: Item, widget: string } }

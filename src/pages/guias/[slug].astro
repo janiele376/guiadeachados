@@ -36,6 +36,13 @@ const related = [
       <a class="tag" href={`/categoria/${data.category}/`}>{cat.name}</a>
       <h1>{data.title}</h1>
       <p class="meta">Publicado em {date} · {data.readTime} min de leitura</p>
+      {
+        data.cover && (
+          <figure class="cover">
+            <img src={data.cover} alt={data.coverAlt ?? data.title} />
+          </figure>
+        )
+      }
       <p class="lead">{data.intro}</p>
 
       <h2>Para quem é indicado</h2>
@@ -123,6 +130,23 @@ const related = [
     color: var(--brand);
     margin: 30px 0 8px;
     font-size: 23px;
+  }
+  .cover {
+    margin: 16px 0 20px;
+  }
+  .cover img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .post :global(.body img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 18px auto;
+    border-radius: 10px;
   }
   .meta {
     font: 13px var(--font-ui);

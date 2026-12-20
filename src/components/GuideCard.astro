@@ -23,7 +23,13 @@ const search = [data.title, data.excerpt, data.intro, guide.body ?? '']
 
 <article class="card" data-guide data-search={search}>
   <div class="thumb" style={`background:${cat.color}`}>
-    <Icon name={lucideIcon(data.icon)} size={56} stroke-width={1.5} />
+    {
+      data.cover ? (
+        <img src={data.cover} alt={data.coverAlt ?? data.title} loading="lazy" />
+      ) : (
+        <Icon name={lucideIcon(data.icon)} size={56} stroke-width={1.5} />
+      )
+    }
   </div>
   <div class="body">
     <a class="tag" href={`/categoria/${data.category}/`}>{cat.name}</a>
@@ -52,6 +58,12 @@ const search = [data.title, data.excerpt, data.intro, guide.body ?? '']
     align-items: center;
     justify-content: center;
     color: var(--brand);
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .body {
     padding: 16px 18px 18px;
