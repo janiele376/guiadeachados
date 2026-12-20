@@ -29,7 +29,7 @@ tips:
     mais justa
   - Guarde as peças secas na caixa após o uso para evitar empenamento
 picks:
-  - amassador-de-batata-e-legumes-em-aço-inox-manual
+  - jogo-de-montar-torre-de-madeira-caiu-perdeu-pais-filhos
 ---
 ## Regras rápidas e curva de aprendizado baixa
 Um jogo só vira hábito quando todo mundo entende na primeira rodada. Jogos de destreza e equilíbrio funcionam bem porque permitem que adultos e crianças joguem juntos sem desequilíbrio enorme.
