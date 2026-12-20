@@ -22,4 +22,4 @@ Não exibimos preços aqui porque eles mudam o tempo todo. Use os botões "Ver p
 
 ## Contato
 
-Sugestões, correções ou dúvidas: **janiele.nascimento.2426@gmail.com**. TikTok: **@guiadeachados_4**.
+Sugestões, correções ou dúvidas: **guiadeachados675@gmail.com**. TikTok: **@guiadeachados_4**.

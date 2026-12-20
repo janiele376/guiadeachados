@@ -56,9 +56,8 @@ npm run preview    # testa o resultado do build
 | Campo | O que é |
 |---|---|
 | `draft` | `true` = rascunho, não aparece no site |
-| `cover`, `coverAlt` | imagem de capa (opcional) e sua descrição |
 | `title`, `excerpt`, `intro`, `who` | textos do guia |
-| `category` | `casa`, `tech`, `cuidados`, `dia` ou `jogos` |
+| `category` | `casa`, `tech`, `cuidados` ou `dia` |
 | `icon` | nome de um ícone do Lucide (veja lucide.dev/icons) |
 | `pros`, `cons`, `tips`, `picks` | opcionais; a seção só aparece se tiver itens |
 | `picks` | lista de produtos do guia (nomes dos arquivos de `src/content/produtos/`, sem `.md`) |
@@ -71,15 +70,6 @@ Cada produto é um arquivo em `src/content/produtos/` com `title`, `description`
 - **Editar:** altere o arquivo do produto (ou use Produtos no painel).
 - **Tirar de um guia:** remova o nome da lista `picks` do guia.
 - **Excluir de vez:** apague o arquivo do produto e tire-o de todos os `picks`, senão o build acusa erro.
-
-### Imagem do produto
-
-O produto tem um campo opcional `image`. Use só imagens permitidas pelo Programa de Associados:
-
-- o endereço da imagem gerado pelo **SiteStripe** (opção "Imagem" na página do produto; copie o `src="..."` e coloque `https:` na frente se começar com `//`), ou
-- uma foto que **você mesma** tirou do produto (envie pelo painel).
-
-Nunca salve a foto da página da Amazon para subir no site. Sem `image`, o cartão aparece só com texto.
 
 ### Link de afiliado padrão
 
@@ -95,8 +85,8 @@ Guias: campo `icon`. Categorias: `src/config/site.ts`. Use sempre o nome do Luci
 
 ### Pendências antes de publicar
 
-- `src/config/site.ts`: troque `[SEU-EMAIL-DE-CONTATO]`.
-- `src/pages/privacidade.md`: troque `[SEU-NOME-OU-RAZÃO-SOCIAL]` e o e-mail.
+- `src/config/site.ts`: troque `guiadeachados675@gmail.com`.
+- `src/pages/privacidade.md`: troque `Janiele Nascimento` e o e-mail.
 - `src/pages/sobre.md` e `termos.md`: troque o e-mail.
 - `astro.config.mjs` e `public/robots.txt`: troque `https://guiadeachados.netlify.app` pela URL real.
 
@@ -126,7 +116,7 @@ No Vercel o login exige um servidor OAuth próprio, então o Netlify é o caminh
 - A frase "Como Associado da Amazon, eu ganho com compras qualificadas." aparece na barra do topo, no início de cada guia e no rodapé (vem de `site.disclosure`).
 - Não coloque preços em reais em nenhum texto. Use botões como "Ver preço na Amazon".
 - Todo botão de afiliado já sai com `target="_blank"` e `rel="nofollow sponsored noopener"`.
-- Não use logotipos da Amazon. Só use imagens de produtos pelas ferramentas oficiais do programa (como o SiteStripe) ou fotos suas, nunca copiando da página.
+- Não use logotipos nem imagens oficiais da Amazon. Só use imagens de produtos pelas ferramentas oficiais do programa (como o SiteStripe), nunca copiando da página.
 - Não afirme que testou um produto se não testou.
 - Mantenha conteúdo real publicado antes de depender da aprovação no programa.
 
@@ -135,30 +125,3 @@ As páginas de Privacidade e Termos são modelos gerais. Revise antes de publica
 ## Começando do zero
 
 O projeto vem sem guias e sem produtos (a home mostra "Os primeiros guias estão a caminho"). No build, os avisos "No files found" são normais enquanto as pastas estiverem vazias. Fluxo recomendado: cadastre os produtos em **Produtos**, depois crie o guia em **Guias e Reviews**, marque o rascunho se ainda não quiser publicar, e escolha os produtos na lista do guia.
-
-## Categorias
-
-Ficam em `src/config/site.ts`. Para criar uma nova: adicione o bloco lá, uma cor `--cat-nome` em `src/styles/tokens.css` e a opção na lista `category` de `public/admin/config.yml`.
-
-## Aviso de nova versão
-
-Quem está com o site aberto durante um deploy vê um aviso "Há uma versão nova do site" (confere `/version.json` a cada 2 minutos). Ver `src/components/UpdateNotice.astro`.
-
-## Atualizando o repositório com o admin em uso
-
-O painel grava commits direto no GitHub. Antes de enviar mudanças do computador, rode `git pull --rebase` e só depois `git push`. Não use `--force`.
-
-## Limites do Netlify (plano gratuito)
-
-O plano gratuito tem 300 créditos por mês. Cada deploy de produção custa 15 créditos (ou seja, cerca de 20 por mês); deploys que falham e deploys de prévia não custam. Banda custa 20 créditos por GB. Se os créditos acabam, todos os sites ficam fora do ar ("Site not available") até o início do próximo ciclo, e o plano gratuito não permite comprar créditos extras.
-
-**Cada clique em Publish no admin gera um commit e, portanto, um deploy.** Para publicar vários guias gastando um deploy só, use o admin em modo local:
-
-```bash
-npm run dev          # terminal 1
-npx decap-server     # terminal 2
-```
-
-Abra http://localhost:4321/admin/ (entra sem login). Os guias são gravados como arquivos no seu computador. Quando terminar, faça um `git pull --rebase`, um `git push` e pronto: um único deploy.
-
-Outra opção é pausar os builds em Project configuration > Developer settings > Continuous deployment > Build settings > Stopped builds. Com os builds pausados, nem o botão "Trigger deploy" funciona; volte para "Active builds" quando quiser publicar.

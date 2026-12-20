@@ -4,7 +4,7 @@ title: "Jogos de tabuleiro e diversão em grupo: como escolher opções que
   funcionam de verdade"
 excerpt: Critérios simples para escolher jogos rápidos, portáteis e fáceis de
   entender — como torres de madeira — para reunir família e amigos sem telas.
-category: casa
+category: jogos
 icon: gamepad-2
 date: 2026-12-19
 readTime: 5
@@ -30,6 +30,7 @@ tips:
   - Guarde as peças secas na caixa após o uso para evitar empenamento
 picks:
   - jogo-de-montar-torre-de-madeira-caiu-perdeu-pais-filhos
+  - jogo-super-banco-imobiliário-estrela
 ---
 ## Regras rápidas e curva de aprendizado baixa
 Um jogo só vira hábito quando todo mundo entende na primeira rodada. Jogos de destreza e equilíbrio funcionam bem porque permitem que adultos e crianças joguem juntos sem desequilíbrio enorme.

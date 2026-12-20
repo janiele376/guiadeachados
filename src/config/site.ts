@@ -3,8 +3,8 @@ export const site = {
   tagline: 'Achados úteis, escolhidos com critério.',
   description:
     'Guias de compra e curadoria independente de produtos para casa, tecnologia, cuidados pessoais e dia a dia.',
-  instagram: '@guiadeachados',
-  contactEmail: 'janiele.nascimento.2426@gmail.com',
+  tiktok: '@guiadeachados_4',
+  contactEmail: 'guiadeachados675@gmail.com',
 
   /** Frase obrigatória do Programa de Associados da Amazon. Não altere. */
   disclosure: 'Como Associado da Amazon, eu ganho com compras qualificadas.',

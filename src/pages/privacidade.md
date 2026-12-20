@@ -9,7 +9,7 @@ Esta política explica como o Guia de Achados trata dados pessoais, em conformid
 
 ## 1. Quem é o controlador
 
-Controlador: **Janiele Nascimento**. Contato do encarregado/titular: **janiele.nascimento.2426@gmail.com**.
+Controlador: **Janiele Nascimento**. Contato do encarregado/titular: **guiadeachados675@gmail.com**.
 
 ## 2. Dados que podemos coletar
 
@@ -37,7 +37,7 @@ Mantemos os dados pelo tempo necessário para as finalidades descritas ou confor
 
 ## 8. Seus direitos (LGPD, art. 18)
 
-Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento. Para exercer seus direitos, escreva para **janiele.nascimento.2426@gmail.com**. Você também pode contatar a Autoridade Nacional de Proteção de Dados (ANPD).
+Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento. Para exercer seus direitos, escreva para **guiadeachados675@gmail.com**. Você também pode contatar a Autoridade Nacional de Proteção de Dados (ANPD).
 
 ## 9. Crianças e adolescentes
 

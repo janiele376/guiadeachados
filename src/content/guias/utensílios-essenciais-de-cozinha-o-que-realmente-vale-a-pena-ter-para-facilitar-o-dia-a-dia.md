@@ -34,6 +34,7 @@ tips:
     organizadores de gaveta acessíveis
 picks:
   - amassador-de-batata-e-legumes-em-aço-inox-manual
+  - kit-utensílios-para-cozinha-silicone-19-peças-cabo-madeira-preto
 ---
 ## Priorize materiais duráveis (aço inox e silicone)
 
